@@ -6,47 +6,47 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-    - name: Set git to use LF
-      run: |
-        git config --global core.autocrlf false
-        git config --global core.eol lf
-      
-    - name: Checkout
-      uses: actions/checkout@v4
-      
-    - name: Add MSBuild to PATH
-      uses: microsoft/setup-msbuild@v2
-      
-    - name: Config vcpkg
-      run: |
-        vcpkg integrate install
-        
-    - name: Build the solution
-      run: |
-        msbuild -p:Configuration=Release -p:Platform=x86 -restore -m
-        
-    - name: Delete unnecessary files
-      run: |
-        cd Release/x86
-        del *.exp -Force ; $null
-        del *.lib -Force ; $null
-        del *.pdb -Force ; $null
-        del *.exe.config -Force ; $null
-        del de -Recurse -Force ; $null
-        cd ../..
-        
-    - name: List top files
-      run: |
-        ls
-        
-    - name: List built files
-      run: |
-        cd Release/x86
-        ls
-        cd ../..
-        
-    - name: Create artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: Release build
-        path: Release/x86
+      - name: Set git to use LF
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Config vcpkg
+        run: |
+          vcpkg integrate install
+
+      - name: Build the solution
+        run: |
+          msbuild -p:Configuration=Release -p:Platform=x64 -restore -m
+
+      - name: Delete unnecessary files
+        run: |
+          cd Release/x64
+          del *.exp -Force ; $null
+          del *.lib -Force ; $null
+          del *.pdb -Force ; $null
+          del *.exe.config -Force ; $null
+          del de -Recurse -Force ; $null
+          cd ../..
+
+      - name: List top files
+        run: |
+          ls
+
+      - name: List built files
+        run: |
+          cd Release/x64
+          ls
+          cd ../..
+
+      - name: Create artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Release build
+          path: Release/x64
